@@ -123,3 +123,5 @@ Bundled libraries are listed in the Chinese section above. Java version: see `po
 ## License
 
 [GNU General Public License v3.0](LICENSE). Copyright © zisunny104 and contributors.
+
+[授權沿革與致謝](ACKNOWLEDGMENTS.md)

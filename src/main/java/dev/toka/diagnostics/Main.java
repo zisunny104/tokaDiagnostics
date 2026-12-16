@@ -43,6 +43,7 @@ public final class Main extends PluginBase implements Listener {
     private String coreFingerprint;
     @Override public void onEnable() {
         messages = new Messages(getClass().getClassLoader(), getDataFolder().toPath(), "zh-TW", line -> getLogger().warning(line));
+        registerCommand("diag", "tokaDiagnostics.admin", messages.text("registration.diag.description"), messages.text("registration.diag.usage"));
         guide = new UiGuide(messages);
         traces.clear();
         completed.clear();
@@ -52,11 +53,11 @@ public final class Main extends PluginBase implements Listener {
         validator = new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS,
             new ArrayBlockingQueue<>(32), r -> { Thread t=new Thread(r,"tokaDiagnostics-validate");t.setDaemon(true);return t; });
         suggest("diag",
-            new CommandParameter[]{CommandParameter.newEnum("動作", new String[]{"status", "help", "ui"})},
-            new CommandParameter[]{CommandParameter.newEnum("動作", new String[]{"help"}), CommandParameter.newType("頁", true, CommandParamType.INT)},
-            new CommandParameter[]{CommandParameter.newEnum("動作", new String[]{"start"}), CommandParameter.newType("玩家", CommandParamType.TARGET), CommandParameter.newType("秒數", true, CommandParamType.INT)},
-            new CommandParameter[]{CommandParameter.newEnum("動作", new String[]{"mark"}), CommandParameter.newType("玩家", CommandParamType.TARGET), CommandParameter.newType("標記", true, CommandParamType.RAWTEXT)},
-            new CommandParameter[]{CommandParameter.newEnum("動作", new String[]{"export"}), CommandParameter.newType("玩家", CommandParamType.TARGET)});
+            new CommandParameter[]{CommandParameter.newEnum("動作", unique(new String[]{"status", "help", "ui"}))},
+            new CommandParameter[]{CommandParameter.newEnum("動作", unique(new String[]{"help"})), CommandParameter.newType("頁", true, CommandParamType.INT)},
+            new CommandParameter[]{CommandParameter.newEnum("動作", unique(new String[]{"start"})), CommandParameter.newType("玩家", CommandParamType.TARGET), CommandParameter.newType("秒數", true, CommandParamType.INT)},
+            new CommandParameter[]{CommandParameter.newEnum("動作", unique(new String[]{"mark"})), CommandParameter.newType("玩家", CommandParamType.TARGET), CommandParameter.newType("標記", true, CommandParamType.RAWTEXT)},
+            new CommandParameter[]{CommandParameter.newEnum("動作", unique(new String[]{"export"})), CommandParameter.newType("玩家", CommandParamType.TARGET)});
         reports = getDataFolder().toPath().resolve("reports");
         try { Files.createDirectories(reports); }
         catch (java.io.IOException e) {
@@ -248,5 +249,21 @@ public final class Main extends PluginBase implements Listener {
         validator.shutdown();
         writer.shutdown();
         try { if (!writer.awaitTermination(5, TimeUnit.SECONDS)) getLogger().warning(text("log.still_writing")); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+    }
+
+    /** Commands are registered here, not in plugin.yml, so that their texts come from the language files. */
+    private void registerCommand(String name, String permission, String description, String usage, String... aliases) {
+        if (getCommand(name) != null) return;
+        var command = new cn.nukkit.command.PluginCommand<>(name, this);
+        command.setDescription(description);
+        command.setUsage(usage);
+        if (permission != null) command.setPermission(permission);
+        if (aliases.length > 0) command.setAliases(aliases);
+        getServer().getCommandMap().register(getDescription().getName(), command);
+    }
+
+    /** The client merges enums by name, so the name is made from the values. */
+    private static cn.nukkit.command.data.CommandEnum unique(String... values) {
+        return new cn.nukkit.command.data.CommandEnum("toka_" + String.join("_", values), values);
     }
 }

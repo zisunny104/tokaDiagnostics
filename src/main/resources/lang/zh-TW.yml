@@ -63,3 +63,7 @@ ex:
   divider: "分隔線"
   hint: "§b提示色只標示功能"
   modalBody: "確認內容寫清楚會發生什麼"
+registration:
+  diag:
+    description: "限時連線診斷"
+    usage: "/diag help [頁] | ui | status | start <玩家> [秒] | mark <玩家> <標記> | export <玩家>"

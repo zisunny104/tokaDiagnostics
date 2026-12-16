@@ -63,3 +63,7 @@ ex:
   divider: "Divider"
   hint: "§bHint colour marks functions only"
   modalBody: "Say clearly what will happen"
+registration:
+  diag:
+    description: "Time-limited connection diagnostics"
+    usage: "/diag help [page] | ui | status | start <player> [seconds] | mark <player> <mark> | export <player>"

@@ -20,8 +20,8 @@ final class Ui implements Listener {
     private final Map<UUID, Open> open = new HashMap<>();
 
     void show(Player player, FormWindow window, Consumer<FormResponse> answer) {
+        if (player.showFormWindow(window) < 0) return;
         open.put(player.getUniqueId(), new Open(window, answer));
-        player.showFormWindow(window);
     }
 
     static ElementButton button(String text, String icon) {

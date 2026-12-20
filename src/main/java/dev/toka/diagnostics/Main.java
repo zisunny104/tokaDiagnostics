@@ -90,6 +90,11 @@ public final class Main extends PluginBase implements Listener {
     }
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] a) {
         if (!sender.hasPermission("tokaDiagnostics.admin")) return true;
+        if (a.length == 0) {
+            sender.sendMessage(text("entry.description"));
+            sender.sendMessage(text("entry.help"));
+            return true;
+        }
         if (a.length > 0 && a[0].equalsIgnoreCase("help")) {
             int page = 1;
             if (a.length > 1) try { page = Integer.parseInt(a[1]); } catch (NumberFormatException first) { page = 1; }

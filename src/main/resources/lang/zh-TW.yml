@@ -67,3 +67,9 @@ registration:
   diag:
     description: "限時連線診斷"
     usage: "/diag help [頁] | ui | status | start <玩家> [秒] | mark <玩家> <標記> | export <玩家>"
+
+
+entry:
+  description: '連線診斷、封包追蹤、資料結構驗證與報告匯出。'
+  help: '/diag help 查看指令說明'
+  playerOnly: '只能在遊戲內使用。'

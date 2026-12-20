@@ -67,3 +67,9 @@ registration:
   diag:
     description: "Time-limited connection diagnostics"
     usage: "/diag help [page] | ui | status | start <player> [seconds] | mark <player> <mark> | export <player>"
+
+
+entry:
+  description: 'Connection diagnostics, packet tracing, structure validation and report export.'
+  help: '/diag help View commands'
+  playerOnly: 'This command is only available in game.'
